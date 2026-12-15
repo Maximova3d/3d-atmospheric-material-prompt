@@ -11,20 +11,20 @@
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
     .page { width:min(100% - 40px,760px); margin:0 auto; padding:14px 0 28px; }
-    .action-row { display:flex; align-items:center; justify-content:center; gap:16px; margin:0 auto; }
+    .action-row { display:flex; align-items:center; justify-content:flex-start; gap:16px; margin:24px 0 0; }
     button { display:inline-flex; min-height:54px; align-items:center; justify-content:center; gap:11px; padding:0 22px; border:0; border-radius:999px; background:var(--accent); color:#171813; font:inherit; font-size:12px; font-weight:750; letter-spacing:.075em; cursor:pointer; transition:transform .18s ease,background .18s ease; }
     button:hover { transform:translateY(-2px); background:#db198f; }
     button:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
     button svg { width:17px; height:17px; }
     #status { min-height:1.4em; color:var(--muted); font-size:13px; }
-    .topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:22px; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:8px; }
     .brand { font-size:12px; font-weight:650; letter-spacing:.14em; text-transform:uppercase; }
     .tag { display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
     .tag::before { content:""; width:8px; height:8px; background:var(--accent); border-radius:50%; }
     main { padding:clamp(42px,7vw,72px) 0 72px; }
     .eyebrow { margin:0 0 20px; color:var(--muted); font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
     h1 { max-width:700px; margin:0; font-size:clamp(38px,7vw,68px); font-weight:560; letter-spacing:-.065em; line-height:.99; }
-    h1 span { position:relative; z-index:0; white-space:nowrap; }
+    h1 span { position:relative; z-index:0; white-space:normal; }
     h1 span::after { position:absolute; z-index:-1; right:-.04em; bottom:.04em; left:-.035em; height:.31em; background:var(--accent); content:""; }
     .tool-note a { display:inline-flex; align-items:center; gap:.35em; margin:.2em .14em; padding:.3em .78em; border:2px solid var(--accent, var(--lime)); border-radius:999px; background:var(--accent, var(--lime)); color:var(--ink); text-decoration:none; font-weight:700; white-space:nowrap; box-shadow:0 2px 0 rgba(23,24,19,.12); transition:filter .18s ease,transform .18s ease; }
     .tool-note a::after { content:"↗"; font-size:.82em; }
@@ -32,7 +32,7 @@
     .tool-note a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
     .intro { max-width:620px; margin:24px 0 0; color:var(--muted); font-size:16px; line-height:1.65; }
     .subintro { margin-top:10px; }
-    .prompt-card { margin-top:34px; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--soft); }
+    .prompt-card { margin-top:18px; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--soft); }
     .card-head { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); background:var(--paper); }
     .card-head strong { font-size:11px; font-weight:650; letter-spacing:.13em; text-transform:uppercase; }
     .card-head span { color:var(--muted); font-size:12px; }
@@ -55,13 +55,6 @@
 </head>
 <body>
   <div class="page">
-    <div class="action-row">
-      <button id="copy" type="button" aria-label="Скопировать промт">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7"/></svg>
-        СКОПИРОВАТЬ ПРОМТ
-      </button>
-      <span id="status" role="status" aria-live="polite"></span>
-    </div>
     <header class="topline"><div class="brand">Bazhena Maximova</div><div class="tag">Prismatic light prompt</div></header>
     <main>
       <p class="eyebrow">Для интерьерных 3D-рендеров</p>
@@ -69,6 +62,14 @@
       <p class="intro">Добавьте мягкие цветные солнечные лучи в интерьерный рендер, сохранив исходную композицию, материалы и интерьер 🌈</p>
       <p class="intro subintro">Прикрепите свое изображение и отправьте мой промт вместе с ним.</p>
       
+      <p class="intro tool-note">Для генераций я использую Nano Banana Pro в Telegram-боте <a href="https://t.me/syntxaibot" target="_blank" rel="noopener">Syntx Ai</a> или <a href="https://chatgpt.com/plans/plus/" target="_blank" rel="noopener">ChatGPT (тариф Plus)</a>.</p>
+      <div class="action-row">
+        <button id="copy" type="button" aria-label="Скопировать промт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7"/></svg>
+          СКОПИРОВАТЬ ПРОМТ
+        </button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
       <section class="prompt-card" aria-labelledby="prompt-label">
         <div class="card-head"><strong id="prompt-label">Готовый промт</strong><span>На английском</span></div>
         <pre id="prompt">Keep the original interior exactly unchanged.
