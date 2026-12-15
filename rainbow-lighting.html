@@ -51,6 +51,12 @@
       footer { font-size:9px; }
     }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+    .tool-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:620px; margin:16px 0 0; }
+    .tool-buttons a { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:64px; padding:12px 17px; border:1.5px solid var(--accent); border-radius:15px; background:#fff; color:var(--ink); text-decoration:none; font-size:14px; font-weight:700; transition:background .18s ease,transform .18s ease; }
+    .tool-buttons a small { display:block; margin-top:4px; color:var(--muted); font-size:11px; font-weight:500; }
+    .tool-buttons a:hover { background:#fff2fa; transform:translateY(-2px); }
+    .tool-buttons a:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+    @media(max-width:440px) { .tool-buttons { grid-template-columns:1fr; gap:8px; } .tool-buttons a { min-height:58px; } }
   </style>
 </head>
 <body>
@@ -62,7 +68,11 @@
       <p class="intro">Добавьте мягкие цветные солнечные лучи в интерьерный рендер, сохранив исходную композицию, материалы и интерьер 🌈</p>
       <p class="intro subintro">Прикрепите свое изображение и отправьте мой промт вместе с ним.</p>
       
-      <p class="intro tool-note">Для генераций я использую Nano Banana Pro в Telegram-боте <a href="https://t.me/syntxaibot" target="_blank" rel="noopener">Syntx Ai</a> или <a href="https://chatgpt.com/plans/plus/" target="_blank" rel="noopener">ChatGPT (тариф Plus)</a>.</p>
+      <p class="intro tool-note">Для генераций я использую Nano Banana Pro в Telegram-боте Syntx AI или ChatGPT (тариф Plus).</p>
+      <nav class="tool-buttons" aria-label="Перейти к нейросетям">
+        <a href="https://t.me/syntxaibot" target="_blank" rel="noopener noreferrer"><span>Nano Banana Pro<small>в Telegram-боте Syntx AI</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span>ChatGPT<small>тариф Plus</small></span><span aria-hidden="true">↗</span></a>
+      </nav>
       <div class="action-row">
         <button id="copy" type="button" aria-label="Скопировать промт">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7"/></svg>
