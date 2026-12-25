@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7ff38">
+  <meta name="description" content="Промт для визуализации экстерьера по эскизу от Bazhena Maximova.">
+  <title>Из эскиза в визуализацию — Bazhena Maximova</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171813;
+      --muted: #72746c;
+      --lime: #e7ff38;
+      --ultra: #e7ff38;
+      --paper: #fff;
+      --line: #e9eae4;
+      --soft: #f8f9f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { width: min(100% - 40px, 760px); margin: 0 auto; padding: 14px 0 28px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+    .brand { font-size: 12px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+    .tag { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .tag::before { content: ""; width: 8px; height: 8px; background: var(--ultra); border-radius: 50%; }
+    main { padding: clamp(42px, 7vw, 72px) 0 72px; }
+    .eyebrow { margin: 0 0 20px; color: var(--muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(38px, 7vw, 68px); font-weight: 560; letter-spacing: -.065em; line-height: .99; }
+    h1 span { position: relative; z-index: 0; white-space: nowrap; }
+    h1 span::after { position: absolute; z-index: -1; right: -.04em; bottom: .04em; left: -.035em; height: .31em; background: var(--ultra); content: ""; }
+    .tool-note a { display:inline-flex; align-items:center; gap:.35em; margin:.2em .14em; padding:.3em .78em; border:2px solid var(--accent, var(--lime)); border-radius:999px; background:var(--accent, var(--lime)); color:var(--ink); text-decoration:none; font-weight:700; white-space:nowrap; box-shadow:0 2px 0 rgba(23,24,19,.12); transition:filter .18s ease,transform .18s ease; }
+    .tool-note a::after { content:"↗"; font-size:.82em; }
+    .tool-note a:hover { filter:brightness(.95); transform:translateY(-1px); }
+    .tool-note a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+    .intro { max-width: 520px; margin: 24px 0 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .prompt-card { margin-top: 34px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--soft); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .card-head strong { font-size: 11px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+    .card-head span { color: var(--muted); font-size: 12px; }
+    pre { margin: 0; padding: 26px 28px 30px; color: #282a22; font: 14px/1.78 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .action-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 auto; }
+    button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 11px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--lime); color: var(--ink); font: inherit; font-size: 12px; font-weight: 750; letter-spacing: .075em; cursor: pointer; transition: transform .18s ease, background .18s ease; }
+    button:hover { transform: translateY(-2px); background: #d9f021; }
+    button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    button svg { width: 17px; height: 17px; }
+    #status { min-height: 1.4em; color: var(--muted); font-size: 13px; }
+    .hint { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 32px, 760px); padding-top: 10px; }
+      .brand { font-size: 10px; }
+      .tag::before { background: var(--ultra); }
+      .tag { font-size: 9px; }
+      main { padding-top: 42px; padding-bottom: 56px; }
+      .intro { font-size: 15px; }
+      .prompt-card { margin-top: 34px; border-radius: 14px; }
+      .card-head { padding: 15px 16px; }
+      pre { padding: 20px 17px 23px; font-size: 12px; line-height: 1.72; }
+      .action-row { align-items: center; flex-direction: column; gap: 11px; }
+      button { width: 100%; max-width: 360px; }
+      footer { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+      h1 .wrap { white-space: normal; }
+    .instructions { margin: 32px 0 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; }
+    .instructions h2 { font-size: 20px; margin: 0 0 16px; font-weight: 650; letter-spacing: -.03em; }
+    .instructions .order { font-weight: 700; margin: 0 0 12px; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: .27em; text-underline-offset: -.12em; text-decoration-skip-ink: none; }
+    .instructions ol { margin: 0; padding-left: 1.4em; line-height: 1.65; }
+    .instructions li { padding-left: .3em; margin: 0 0 .6em; }
+    .instructions li:last-child { margin-bottom:0; }
+    .instructions li::marker { font-weight:750; }
+    @media(max-width:560px) { h1 { font-size:clamp(34px,9vw,44px); } .instructions {padding: 18px;} .instructions li { font-size: 15px; } .card-head {gap:12px;} }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="action-row">
+      <button id="copy" type="button" aria-label="Скопировать весь промт">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7"/></svg>
+        СКОПИРОВАТЬ ПРОМТ
+      </button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+    <header class="topline">
+      <div class="brand">Bazhena Maximova</div>
+      <div class="tag">New prompt</div>
+    </header>
+
+    <main>
+      <p class="eyebrow">ЭКСТЕРЬЕРНАЯ ВИЗУАЛИЗАЦИЯ</p>
+      <h1>Из <span class="wrap">эскиза</span><br>в визуализацию</h1>
+      <section class="instructions" aria-labelledby="instructions-title"><h2 id="instructions-title">Инструкция</h2><ol><li>Загрузи исходный эскиз экстерьера.</li><li>Скопируй промт целиком и отправь его вместе с изображением.</li><li>Сравни результат с эскизом: форма здания, композиция, ракурс и архитектура должны сохраниться.</li></ol><p class="tool-note">Можно использовать <a href="https://t.me/syntxaibot" target="_blank" rel="noopener noreferrer">Nana Banana Pro в Syntx AI</a></p><p class="hint"><a href="https://drive.google.com/drive/folders/1ReDUpsBxVUs773QokTeytP19E6SImjJo?usp=sharing" target="_blank" rel="noopener noreferrer">Мои примеры до и после ↗</a></p></section>
+
+      <section class="prompt-card" aria-labelledby="prompt-label">
+        <div class="card-head">
+          <strong id="prompt-label">Готовый промт</strong>
+          <span>Скопируй целиком</span>
+        </div>
+        <pre id="prompt">Сделай из этого изображения настоящую фотографию из реального мира
+КРИТИЧЕСКИ ВАЖНО:
+это не рендер, не 3D, не иллюстрация, не CGI
+это должна выглядеть как настоящая фотография существующего объекта, снятая на камеру
+полностью сохранить композицию, архитектуру, форму здания, расположение объектов, ракурс и кадрирование без изменений
+перевести изображение в фотореализм уровня «невозможно отличить от фото».
+МАТЕРИАЛЫ:
+стекло с отражениями окружения и лёгкими искажениями
+трава и растения с естественной хаотичностью, разной длиной и плотностью
+листья с просветами света и глубиной
+СВЕТ:
+естественный дневной свет как в реальной жизни
+мягкие, неидеальные тени
+реалистичная атмосферная перспектива (воздух, лёгкая дымка)
+КАМЕРА:
+ощущение съёмки на реальную камеру (DSLR или iPhone)
+лёгкая глубина резкости
+микроконтраст, как у фото
+естественные блики, пересветы и падение света
+очень лёгкий шум сенсора
+НЕСОВЕРШЕНСТВА (ВАЖНО):
+лёгкая неровность геометрии (как в реальности)
+неидеальные края
+слегка «живой» свет
+никакой стерильности
+ЗАПРЕЩЕНО:
+CGI look
+гладкие идеальные поверхности
+пластиковые текстуры
+перерисовка или изменение дизайна
+ЦВЕТ:
+натуральная цветопередача как у фото
+без стилизации под арт или рендер
+чуть приглушённый реалистичный баланс
+ФИНАЛ:
+выглядит как настоящая фотография дома, снятая в реальной жизни, без ощущения, что это когда-либо было рисунком</pre>
+      </section>
+    </main>
+    <footer><span>3D ATMOSPHERIC</span><span>© BAZHENA MAXIMOVA</span></footer>
+  </div>
+  <script>
+    const button = document.getElementById('copy');
+    const promptText = document.getElementById('prompt').textContent.trim();
+    const status = document.getElementById('status');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(promptText);
+        status.textContent = 'Промт скопирован';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = promptText;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        status.textContent = copied ? 'Промт скопирован' : 'Выделите текст промта и скопируйте его вручную';
+      }
+      window.setTimeout(() => { status.textContent = ''; }, 2600);
+    });
+  </script>
+</body>
+</html>
